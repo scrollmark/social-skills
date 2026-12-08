@@ -16,6 +16,10 @@ A running Scrollmark editor whose commands you can call: the SocialGPT editor ch
 
 Never `phrase` (8-word lines), never `phrase-plus-word` (an extra word track), and never `captions_generate`: it makes sequential chunks without the rhythm you chose.
 
+## Turned down?
+
+When the user said they want no captions on this video ("no captions", "I'll add my own", "take them off"), add none until they ask for captions again. A later "get it ready for TikTok" or "make it pop" is not asking: do the rest of it and leave captions out.
+
 ## Already captioned?
 
 Read the caption state first (`project_snapshot.captions`, or `captions_getState`). If captions exist:
