@@ -30,6 +30,14 @@ When they asked for music, add one `music` op to the plan with a **query** of th
 - For an audio file already in the project, pass `media` (its handle) instead of `query`.
 - If the op finds nothing, retry once with a broader query; do not leave the user without music because no result was perfect.
 
+## Change a bed that is already there
+
+The `music` op always adds a bed and never changes the one on the timeline: run over an existing bed, it plays both at once. When the timeline already has music, work on those clips:
+
+- Quieter, louder or ducked under speech: `{"op": "audio.autoDuck", "args": {"followers": [{"elementId": "c2"}], "params": {"amountDb": -18}}}`, with every music clip in `followers`.
+- Longer, shorter or another track: in one plan, `{"op": "timeline.deleteClips", "args": {"elements": [{"elementId": "c2"}]}}` with every music clip, then `music` (`media` to keep the same track).
+- Part of what they asked for is already so: leave it and say so.
+
 ## Tell the user
 
 The bed is new: tell the user you added music and name the track (the plan result's `music[].track.title`), never that you kept or reused existing music. Say they can remove or swap it. On dislike, remove the bed and run `music` again with a different query — do not silently keep the first pick.
