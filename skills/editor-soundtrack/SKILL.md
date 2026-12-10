@@ -26,8 +26,9 @@ When they asked for music, add one `music` op to the plan with a **query** of th
 
 `{"op": "music", "args": {"query": "warm acoustic background music"}}` searches the stock library, picks a track long enough for the video (or loops a shorter one with crossfades), fades it in and out and ducks it under speech (or sets it low when nothing speaks). Do not search first and do not build the bed from `media.importFromCatalog` + `timeline.addMediaClip` + `audio.autoDuck` ops; the op does all of it.
 
-- Add `from` / `to` (timeline seconds) only when the user wants music under part of the video, and `duckDb` (e.g. -18) only when they ask for it quieter or louder under speech.
+- Add `from` / `to` (timeline seconds) only when the user wants music under part of the video, and `duckDb` only when they ask for it quieter or louder (left out, the bed sits 18 dB under the speech: louder is about -12, quieter about -24) under speech.
 - For an audio file already in the project, pass `media` (its handle) instead of `query`.
+- For the sound of a video in the project (the song of a reel they sent, "use this audio"), call `media_take_sound` with the video's mediaId first, then pass the audio file it returns as `media`. Footage where nobody speaks may carry music of its own: turn its sound off (`element.setParams`, params.sourceAudio false) so two songs don't play at once. With nobody speaking, the `music` op leaves the song at volumePercent 20, a bed's level; set it to 100 (`element.setParams`) when the song is meant to carry the video.
 - If the op finds nothing, retry once with a broader query; do not leave the user without music because no result was perfect.
 
 ## Change a bed that is already there
